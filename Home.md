@@ -2,6 +2,8 @@
 
 Interactive web map user interface designed to display and query spatial vectors served by the GIS PostgreSQL WebAPI.
 
+* **Target Framework:** `net10.0`
+
 ### 🔗 Dependencies
 *   [DiGi.Analytical](https://github.com/ZiolkowskiJakub/DiGi.Analytical/wiki)
 *   [DiGi.Core](https://github.com/ZiolkowskiJakub/DiGi.Core/wiki)
