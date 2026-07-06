@@ -1,5 +1,3 @@
-# DiGi.GIS.WebAPI.UI Wiki
-
 Interactive web map user interface designed to display and query spatial vectors served by the GIS PostgreSQL WebAPI.
 
 * **Target Framework:** `net10.0`
