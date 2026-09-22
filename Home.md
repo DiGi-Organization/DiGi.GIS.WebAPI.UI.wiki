@@ -16,6 +16,9 @@ Interactive web map user interface designed to display and query spatial vectors
 *   [DiGi.Weather](https://github.com/ZiolkowskiJakub/DiGi.Weather/wiki)
 *   [DiGi.WebAPI](https://github.com/ZiolkowskiJakub/DiGi.WebAPI/wiki)
 
+### 📖 Guides
+*   [Verifying the Orto Data Page](Verifying-the-Orto-Data-Page) — the post-deployment test flow for `/ortodata`: answer a building, read the stored `UserYearBuilt` back, skip, direct mode, and how to call the gated endpoints with your own token.
+
 ---
 
 ## 🌐 DiGi Ecosystem
