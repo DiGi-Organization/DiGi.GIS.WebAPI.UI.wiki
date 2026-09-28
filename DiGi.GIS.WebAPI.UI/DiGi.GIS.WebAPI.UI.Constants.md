@@ -215,6 +215,19 @@ public const string BuildingDataTableUri = "https://api.digiproject.uk/gis/Build
 #### Field Value
 [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
 
+<a name='DiGi.GIS.WebAPI.UI.Constants.Default.BuildingModelItemsByCircleUri'></a>
+
+## Default\.BuildingModelItemsByCircleUri Field
+
+URI of the GIS Web API endpoint answering every stored building model whose footprint lies within a circle \(`x`, `y`, `radius`\), from which the solar radiation calculation takes the neighbours casting shade on the analysed building\.
+
+```csharp
+public const string BuildingModelItemsByCircleUri = "https://api.digiproject.uk/gis/buildingmodel/itemsbycircle";
+```
+
+#### Field Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
 <a name='DiGi.GIS.WebAPI.UI.Constants.Default.BuildingSearchRadius'></a>
 
 ## Default\.BuildingSearchRadius Field
@@ -311,6 +324,21 @@ public const double DisplayRadiusMax = 1500;
 
 #### Field Value
 [System\.Double](https://learn.microsoft.com/en-us/dotnet/api/system.double 'System\.Double')
+
+<a name='DiGi.GIS.WebAPI.UI.Constants.Default.EPWFileItemUri'></a>
+
+## Default\.EPWFileItemUri Field
+
+URI of the GIS Web API endpoint answering the EPW weather file of the station serving a location \(`x`, `y`\), the weather the solar radiation calculation integrates over one year\.
+
+The station differs by location, and so does the file's quality: for Warsaw Ursynów it serves IWEC `WARSAW`, whose snow depth is a filler value, and elsewhere IMGW `Warszawa Okecie`, whose albedo is all missing (ZiolkowskiJakub/DiGi.Solar#7, comment 5831808537).
+
+```csharp
+public const string EPWFileItemUri = "https://api.digiproject.uk/gis/epwfile/item";
+```
+
+#### Field Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
 
 <a name='DiGi.GIS.WebAPI.UI.Constants.Default.GISWebAPIUri'></a>
 
@@ -505,6 +533,242 @@ The reduction factor applied to a voivodeship outline\. See [PolygonReductionFac
 
 ```csharp
 public const double PolygonReductionFactor_Voivodeship = 0.001;
+```
+
+#### Field Value
+[System\.Double](https://learn.microsoft.com/en-us/dotnet/api/system.double 'System\.Double')
+
+<a name='DiGi.GIS.WebAPI.UI.Constants.Default.SolarAngleTolerance'></a>
+
+## Default\.SolarAngleTolerance Field
+
+The angular tolerance, in radians, below which the solar radiation calculation groups sun directions into one shading solve \(`ShadingSolverOptions.AngleTolerance`\); 2°, twice the solver default\.
+
+Measured over a full EPW year (ZiolkowskiJakub/DiGi.Solar#7, comment 5831808537): it halves the direction groups (615 → 295) and the solve time, and changes the annual per-surface irradiation by at most 2.06 %. #7 measured on a 16-thread machine, not on this host; the relative saving holds on any machine.
+
+```csharp
+public const double SolarAngleTolerance = 0.0349066;
+```
+
+#### Field Value
+[System\.Double](https://learn.microsoft.com/en-us/dotnet/api/system.double 'System\.Double')
+
+<a name='DiGi.GIS.WebAPI.UI.Constants.Default.SolarCasterTriangleCountMax'></a>
+
+## Default\.SolarCasterTriangleCountMax Field
+
+The ceiling on the number of shading\-only triangles \(neighbours and the analysed building's own non\-receiving components\) one synchronous solar radiation request solves against; above it the request is refused with a 413\.
+
+A 50 m radius in central Warsaw gave 8 600–10 700 caster triangles (ZiolkowskiJakub/DiGi.Solar#7, comment 5831808537), which the ceiling still admits at the default radius. On this host, a 4-core Intel N150 (DiGi.GIS.WebAPI.UI#59), casters cost more than on the 16-thread machine #7 measured: 25 receivers among 8 600 caster triangles took 42 s against 23 s for 28 receivers among a few. Larger surroundings are calculated as background jobs, up to [SolarJobCasterTriangleCountMax](DiGi.GIS.WebAPI.UI.Constants.md#DiGi.GIS.WebAPI.UI.Constants.Default.SolarJobCasterTriangleCountMax 'DiGi\.GIS\.WebAPI\.UI\.Constants\.Default\.SolarJobCasterTriangleCountMax') (DiGi.GIS.WebAPI.UI#60).
+
+```csharp
+public const int SolarCasterTriangleCountMax = 12000;
+```
+
+#### Field Value
+[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+<a name='DiGi.GIS.WebAPI.UI.Constants.Default.SolarConcurrentSolveCount'></a>
+
+## Default\.SolarConcurrentSolveCount Field
+
+The number of solar radiation solves that may run at the same time on this host; further requests and background jobs wait for the gate registered under [SolarSolveGateKey](DiGi.GIS.WebAPI.UI.Constants.md#DiGi.GIS.WebAPI.UI.Constants.Default.SolarSolveGateKey 'DiGi\.GIS\.WebAPI\.UI\.Constants\.Default\.SolarSolveGateKey'), a request for at most [SolarSolveGateWaitSeconds](DiGi.GIS.WebAPI.UI.Constants.md#DiGi.GIS.WebAPI.UI.Constants.Default.SolarSolveGateWaitSeconds 'DiGi\.GIS\.WebAPI\.UI\.Constants\.Default\.SolarSolveGateWaitSeconds')\.
+
+One solve already uses every core: two parallel solves took 38.9 s each against 23.0 s for one on the 16-thread machine #7 measured, so a second request waits less on average when queued (ZiolkowskiJakub/DiGi.Solar#7, comment 5831808537). This host has 4 cores, which makes the case for one slot stronger.
+
+```csharp
+public const int SolarConcurrentSolveCount = 1;
+```
+
+#### Field Value
+[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+<a name='DiGi.GIS.WebAPI.UI.Constants.Default.SolarIrradiationScaleMax'></a>
+
+## Default\.SolarIrradiationScaleMax Field
+
+The irradiation, in kWh/m² per year, at the top of the colour ramp of the solar radiation viewer; higher values take the top colour\.
+
+Fixed rather than fitted to each building so that two buildings read the same colour for the same irradiation. The best roofs of the measured Warsaw buildings received 997–1 041 kWh/m² against an annual global horizontal irradiation of 978–999 kWh/m² (ZiolkowskiJakub/DiGi.Solar#7, comment 5831808537).
+
+```csharp
+public const double SolarIrradiationScaleMax = 1200;
+```
+
+#### Field Value
+[System\.Double](https://learn.microsoft.com/en-us/dotnet/api/system.double 'System\.Double')
+
+<a name='DiGi.GIS.WebAPI.UI.Constants.Default.SolarJobCasterTriangleCountMax'></a>
+
+## Default\.SolarJobCasterTriangleCountMax Field
+
+The ceiling on the number of shading\-only triangles one background solar radiation job solves against; above it the job is refused with a 413\.
+
+Provisional (DiGi.GIS.WebAPI.UI#60): it covers the largest surroundings measured, B3 at a 100 m radius with 30 519 caster triangles, which peaked at 6.9 GB on the 16-thread machine of ZiolkowskiJakub/DiGi.Solar#7 - below this host's 16 GB. The peak on this host is not measured yet.
+
+```csharp
+public const int SolarJobCasterTriangleCountMax = 32000;
+```
+
+#### Field Value
+[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+<a name='DiGi.GIS.WebAPI.UI.Constants.Default.SolarJobPollSeconds'></a>
+
+## Default\.SolarJobPollSeconds Field
+
+The number of seconds between two status requests of the solar radiation viewer while it waits for a background job\.
+
+```csharp
+public const int SolarJobPollSeconds = 5;
+```
+
+#### Field Value
+[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+<a name='DiGi.GIS.WebAPI.UI.Constants.Default.SolarJobQueueLengthMax'></a>
+
+## Default\.SolarJobQueueLengthMax Field
+
+The number of background solar radiation jobs that may wait in the queue, not counting the one running; a further job is refused with a 503 and a `Retry-After` of [SolarJobRetryAfterSeconds](DiGi.GIS.WebAPI.UI.Constants.md#DiGi.GIS.WebAPI.UI.Constants.Default.SolarJobRetryAfterSeconds 'DiGi\.GIS\.WebAPI\.UI\.Constants\.Default\.SolarJobRetryAfterSeconds')\.
+
+At up to about 12 minutes per job ([SolarJobReceiverCountMax](DiGi.GIS.WebAPI.UI.Constants.md#DiGi.GIS.WebAPI.UI.Constants.Default.SolarJobReceiverCountMax 'DiGi\.GIS\.WebAPI\.UI\.Constants\.Default\.SolarJobReceiverCountMax')), the last queued job waits about 35 minutes before its own calculation starts (DiGi.GIS.WebAPI.UI#60).
+
+```csharp
+public const int SolarJobQueueLengthMax = 3;
+```
+
+#### Field Value
+[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+<a name='DiGi.GIS.WebAPI.UI.Constants.Default.SolarJobReceiverCountMax'></a>
+
+## Default\.SolarJobReceiverCountMax Field
+
+The ceiling on the number of receiving surfaces \(external walls and roofs\) of the building one background solar radiation job calculates; above it the job is refused with a 413\.
+
+Provisional (DiGi.GIS.WebAPI.UI#60): at the ~1.7 s per receiver measured on this host (see [SolarReceiverCountMax](DiGi.GIS.WebAPI.UI.Constants.md#DiGi.GIS.WebAPI.UI.Constants.Default.SolarReceiverCountMax 'DiGi\.GIS\.WebAPI\.UI\.Constants\.Default\.SolarReceiverCountMax')), 400 receivers is about 11–12 minutes per job, and it admits the 320-receiver block B3 of ZiolkowskiJakub/DiGi.Solar#7. To be confirmed by a measurement on the web server.
+
+```csharp
+public const int SolarJobReceiverCountMax = 400;
+```
+
+#### Field Value
+[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+<a name='DiGi.GIS.WebAPI.UI.Constants.Default.SolarJobResultRetentionMinutes'></a>
+
+## Default\.SolarJobResultRetentionMinutes Field
+
+The number of minutes a finished, failed or cancelled background solar radiation job, and its results, are kept after it finished; afterwards the job answers 404\. Queued and running jobs never expire\.
+
+Keeping the results until they are fetched is the asynchronous contract, not a cache: nothing is reused across jobs. Jobs live in memory only and are lost when the application restarts.
+
+```csharp
+public const int SolarJobResultRetentionMinutes = 60;
+```
+
+#### Field Value
+[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+<a name='DiGi.GIS.WebAPI.UI.Constants.Default.SolarJobRetryAfterSeconds'></a>
+
+## Default\.SolarJobRetryAfterSeconds Field
+
+The number of seconds in the `Retry-After` header of the 503 a background solar radiation job is refused with when the queue is full \([SolarJobQueueLengthMax](DiGi.GIS.WebAPI.UI.Constants.md#DiGi.GIS.WebAPI.UI.Constants.Default.SolarJobQueueLengthMax 'DiGi\.GIS\.WebAPI\.UI\.Constants\.Default\.SolarJobQueueLengthMax')\)\.
+
+```csharp
+public const int SolarJobRetryAfterSeconds = 300;
+```
+
+#### Field Value
+[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+<a name='DiGi.GIS.WebAPI.UI.Constants.Default.SolarReceiverCountMax'></a>
+
+## Default\.SolarReceiverCountMax Field
+
+The ceiling on the number of receiving surfaces \(external walls and roofs\) of the building one synchronous solar radiation request calculates; above it the request is refused with a 413\.
+
+Measured on this host, a 4-core Intel N150 with 16 GB, whole requests in central Warsaw at the default radius took about 1.7 s per receiver: 42 s at 25 receivers, 56 s at 34, 65 s at 37 and 51–159 s at 43–48, repeated runs of one building varying up to 2.5 times (DiGi.GIS.WebAPI.UI#59). At 30 receivers a typical request stays near one minute, well under the ~135 s at which the front end answered 503. ZiolkowskiJakub/DiGi.Solar#7 proposed 100, but measured a 16-thread machine, not this host. Refine it from the per-request log of `SolarController` (`logs\log-yyyyMMdd.txt`). Larger buildings are calculated as background jobs, up to [SolarJobReceiverCountMax](DiGi.GIS.WebAPI.UI.Constants.md#DiGi.GIS.WebAPI.UI.Constants.Default.SolarJobReceiverCountMax 'DiGi\.GIS\.WebAPI\.UI\.Constants\.Default\.SolarJobReceiverCountMax') (DiGi.GIS.WebAPI.UI#60).
+
+```csharp
+public const int SolarReceiverCountMax = 30;
+```
+
+#### Field Value
+[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+<a name='DiGi.GIS.WebAPI.UI.Constants.Default.SolarReferenceYear'></a>
+
+## Default\.SolarReferenceYear Field
+
+The year every EPW record is mapped to before the sun position is calculated\. Typical meteorological years mix calendar years month by month, and the last record of the year rolls into the next one, so one fixed year keeps the time series monotonic\.
+
+A non-leap year, so the 8 760 hours of an EPW year map one to one; a 29 February record is skipped.
+
+```csharp
+public const int SolarReferenceYear = 2025;
+```
+
+#### Field Value
+[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+<a name='DiGi.GIS.WebAPI.UI.Constants.Default.SolarSolveGateKey'></a>
+
+## Default\.SolarSolveGateKey Field
+
+The dependency injection key of the [System\.Threading\.SemaphoreSlim](https://learn.microsoft.com/en-us/dotnet/api/system.threading.semaphoreslim 'System\.Threading\.SemaphoreSlim') of [SolarConcurrentSolveCount](DiGi.GIS.WebAPI.UI.Constants.md#DiGi.GIS.WebAPI.UI.Constants.Default.SolarConcurrentSolveCount 'DiGi\.GIS\.WebAPI\.UI\.Constants\.Default\.SolarConcurrentSolveCount') slots that gates every solar radiation solve on this host\.
+
+A keyed singleton rather than a static field so that the background jobs (`SolarJobHostedService`, DiGi.GIS.WebAPI.UI#60) share the same gate with the synchronous requests: a job and a request never solve at the same time.
+
+```csharp
+public const string SolarSolveGateKey = "SolarSolveGate";
+```
+
+#### Field Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.GIS.WebAPI.UI.Constants.Default.SolarSolveGateWaitSeconds'></a>
+
+## Default\.SolarSolveGateWaitSeconds Field
+
+The number of seconds a synchronous solar radiation request waits for the gate registered under [SolarSolveGateKey](DiGi.GIS.WebAPI.UI.Constants.md#DiGi.GIS.WebAPI.UI.Constants.Default.SolarSolveGateKey 'DiGi\.GIS\.WebAPI\.UI\.Constants\.Default\.SolarSolveGateKey') before it is refused with a 503 and a `Retry-After` of the same number of seconds\.
+
+A background job holds the gate for many minutes (about 1.7 s per receiver on this host), and the front end answers 503 on its own at about 135 s (DiGi.GIS.WebAPI.UI#59). Thirty seconds of waiting plus a synchronous solve of about one minute stays under that, and the refusal tells the viewer why.
+
+```csharp
+public const int SolarSolveGateWaitSeconds = 30;
+```
+
+#### Field Value
+[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')
+
+<a name='DiGi.GIS.WebAPI.UI.Constants.Default.SolarSurroundingRadius'></a>
+
+## Default\.SolarSurroundingRadius Field
+
+The default neighbour radius, in metres, of a solar radiation request, measured from the edge of the analysed building's footprint: every building within it casts shade\.
+
+Going from 50 to 200 m changed the shading loss of the three measured buildings by at most 0.1 point while the solve time rose by 10–125 % (ZiolkowskiJakub/DiGi.Solar#7, comment 5831808537).
+
+```csharp
+public const double SolarSurroundingRadius = 50;
+```
+
+#### Field Value
+[System\.Double](https://learn.microsoft.com/en-us/dotnet/api/system.double 'System\.Double')
+
+<a name='DiGi.GIS.WebAPI.UI.Constants.Default.SolarSurroundingRadiusMax'></a>
+
+## Default\.SolarSurroundingRadiusMax Field
+
+The upper bound, in metres, of the neighbour radius a solar radiation request may ask for; a larger one is refused with a 400\.
+
+Headroom above [SolarSurroundingRadius](DiGi.GIS.WebAPI.UI.Constants.md#DiGi.GIS.WebAPI.UI.Constants.Default.SolarSurroundingRadius 'DiGi\.GIS\.WebAPI\.UI\.Constants\.Default\.SolarSurroundingRadius') for tall distant casters in low winter sun, which the measured buildings do not cover; 200 m cost up to twice the solve time for no measured gain (ZiolkowskiJakub/DiGi.Solar#7, comment 5831808537).
+
+```csharp
+public const double SolarSurroundingRadiusMax = 100;
 ```
 
 #### Field Value
