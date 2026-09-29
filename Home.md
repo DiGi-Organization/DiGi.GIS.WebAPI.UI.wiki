@@ -18,6 +18,7 @@ Interactive web map user interface designed to display and query spatial vectors
 
 ### 📖 Guides
 *   [Verifying the Orto Data Page](Verifying-the-Orto-Data-Page) — the post-deployment test flow for `/ortodata`: answer a building, read the stored `UserYearBuilt` back, skip, direct mode, and how to call the gated endpoints with your own token.
+*   [Building Viewer — Settings and Controls](Building-Viewer-Settings-and-Controls) — the Settings card of the 3D Building Viewer, including the non-selectable surrounding elements and their Transparency slider.
 
 ---
 
