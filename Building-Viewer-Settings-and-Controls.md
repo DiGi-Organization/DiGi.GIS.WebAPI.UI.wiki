@@ -1,6 +1,6 @@
 # Building Viewer — Settings and Controls
 
-The **Settings** card of the 3D Building Viewer (`/buildingmodel/buildingmodelbyid?id=<id>&countyid=<countyId>`). Every row is a viewer-side toggle; none of them changes stored data.
+The **Settings** card and the **Solar radiation** panel of the 3D Building Viewer (`/buildingmodel/buildingmodelbyid?id=<id>&countyid=<countyId>` and `/buildingmodel/itembyreference?reference=<reference>&x=<x>&y=<y>`). Every control is viewer-side; none of them changes stored data.
 
 ## Settings card
 
@@ -9,7 +9,7 @@ The **Settings** card of the 3D Building Viewer (`/buildingmodel/buildingmodelby
 | Show gizmo | checkbox | Shows or hides the orientation gizmo. |
 | Show terrain | checkbox | Shows or hides the terrain. Disabled (greyed) when the view locks the terrain. |
 | Show terminal | checkbox | Shows or hides the status terminal. |
-| Show shade | checkbox | Turns shadows on or off. |
+| Show shade | checkbox | Turns shadows on or off. Locked (off) while solar results are shown with **Flat result colours**. |
 | Scope Box | checkbox | Enables the scope box. |
 | Scope Box visible | checkbox | Shows the scope box outline. Only available while **Scope Box** is checked. |
 | Show surrounding elements | checkbox | Shows the neighbouring buildings around the target building. |
@@ -25,6 +25,21 @@ The **Settings** card of the 3D Building Viewer (`/buildingmodel/buildingmodelby
 - **Non-selectable.** Surrounding buildings have no hover label and cannot be clicked, window-selected or crossing-selected; the Properties panel and the object count are unaffected.
 - **Transparency** is applied as material opacity (`1` = opaque, `0` = invisible) with `transparent = true` and `depthWrite = false`; the slider updates it live and the target building stays opaque.
 - **Failure.** If the request fails or returns an empty response, the reason is written to the status terminal and the box is unchecked again.
-- **View range.** Surrounding buildings are not hidden by the View range slider (the per-building range hiding was removed in DiGi.GIS.WebAPI.UI `cc97233`).
+- **View range.** A surrounding building lying partly or wholly beyond the View range is hidden as a whole, never cut through (restored in DiGi.GIS.WebAPI.UI `3a8f2c7` after the `cc97233` revert had not reached the engine copy).
 
-Related: [DiGi.GIS.WebAPI.UI#65](https://github.com/ZiolkowskiJakub/DiGi.GIS.WebAPI.UI/issues/65), [DiGi.GIS.WebAPI.UI#68](https://github.com/ZiolkowskiJakub/DiGi.GIS.WebAPI.UI/issues/68).
+## Solar radiation panel
+
+The left panel's **Solar radiation** card calculates the annual solar radiation on the external walls and roofs of the building and shows it in the scene already loaded. It replaces the former Solar page (`/solar`, removed with DiGi.GIS.WebAPI.UI#66).
+
+- **Where.** Both single-building pages. On `itembyreference` the card appears only when the building can be resolved to its identifier and county; the Multiple Buildings, Communication and Terrain viewers have none.
+- **Calculate** is enabled once the scene is ready and disabled while a calculation runs. A loader covers the view and the status terminal counts the elapsed time; the scene stays loaded.
+- **Neighbour radius** is the page's **Radius [m]**: empty means 100 m, and a value above 100 m (the solar maximum) is limited to 100 m, shown as `100 m (limited from 300 m)`.
+- **Background calculation.** A building above the synchronous limits (HTTP 413), or a request made while another calculation holds the server (HTTP 503), is offered **Calculate in background**. Progress and **Cancel calculation** appear in the card; the job id is kept in the address (`?job=`), so a reload resumes it and applies the result when it completes. Every other refusal is reported in the card and the status terminal.
+- **Results in place.** Each wall and roof takes its irradiation colour; clicking one shows its `SurfaceSolarRadiationResult` in **Properties**. Other components, terrain, surrounding buildings, the camera, the settings and the object count do not change.
+- **Flat result colours** (in the **Results** card, checked on load) renders the model unlit, so a surface shows exactly its legend colour from every side, with shade off and edge lines kept; the Lighting card is locked meanwhile. Unchecking it brings the sun and shade back and keeps the colours.
+- **Results card** (right panel, between Properties and Scene): a *Solar radiation* section with the colour ramp from 0 to 1 200 kWh/m², the neighbour radius, the weather station (a link to its EPW page) and the **Flat result colours** checkbox. Further analyses add their own sections to the same card.
+- **Clear** restores the original colours, properties, lighting and shade, hides the results and removes `?job=`.
+
+Routes used: `GET /solar/viewbybuildingmodelid?id=<id>&countyid=<countyId>&radius=<m>` (JSON), `POST /solar/jobs`, `GET /solar/jobs/{jobId}`, `GET /solar/jobs/{jobId}/view`, `DELETE /solar/jobs/{jobId}`.
+
+Related: [DiGi.GIS.WebAPI.UI#66](https://github.com/ZiolkowskiJakub/DiGi.GIS.WebAPI.UI/issues/66), [DiGi.GIS.WebAPI.UI#65](https://github.com/ZiolkowskiJakub/DiGi.GIS.WebAPI.UI/issues/65), [DiGi.GIS.WebAPI.UI#68](https://github.com/ZiolkowskiJakub/DiGi.GIS.WebAPI.UI/issues/68).
