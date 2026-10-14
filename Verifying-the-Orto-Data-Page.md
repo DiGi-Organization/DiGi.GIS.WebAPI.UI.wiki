@@ -2,7 +2,7 @@
 
 The test flow for `gis.digiproject.uk/ortodata`, the page on which a signed-in reviewer looks at a building's historical orthophotos year by year and records the first year the building is present. It is the check to run after every deployment of the page or of the services behind it, and it needs nothing beyond a browser, a DigiProject account and a terminal.
 
-Feature umbrella: [DiGi.GIS.WebAPI.UI#46](https://github.com/ZiolkowskiJakub/DiGi.GIS.WebAPI.UI/issues/46). Deployment checklist for the whole feature: [DiGi.GIS.WebAPI#37](https://github.com/ZiolkowskiJakub/DiGi.GIS.WebAPI/issues/37).
+Feature umbrella: [DiGi.GIS.WebAPI.UI#46](https://github.com/DiGi-Organization/DiGi.GIS.WebAPI.UI/issues/46). Deployment checklist for the whole feature: [DiGi.GIS.WebAPI#37](https://github.com/DiGi-Organization/DiGi.GIS.WebAPI/issues/37).
 
 > [!IMPORTANT]
 > **Sign in again after every deployment.** The token signing key is generated in memory when the API service starts (`DiGi.User.WebAPI/Modify/InitializeAsync.cs`), so a restart of `api.digiproject.uk` invalidates every session issued before it. The page then answers `Nothing left to verify … or the service could not be reached` or `could not be drawn (status 401)` with a perfectly healthy service. Tokens also expire after one hour.
@@ -82,9 +82,9 @@ A run on 2026-09-22 (the first reviewer session after the feature went live): tw
 | Symptom | Look at | Usually |
 |---|---|---|
 | `could not be drawn (status 401)` right after a deployment | — | stale session (see the note at the top); sign in again |
-| `Nothing left to verify` in random mode | the API log, lines `RandomBuilding2DReferenceWithoutUserYearBuilt: … references drawn, … without a user entry` | a genuinely empty pool is one thing; an answer within ~20 ms is an early return, not an empty pool ([DiGi.GIS.PostgreSQL#91](https://github.com/ZiolkowskiJakub/DiGi.GIS.PostgreSQL/issues/91)) |
-| Cards listed but none rendered | `GET gis/ortodatas/imagebyreference?reference=&countyid=&year=` directly | it must answer `200 image/jpeg`, or `404` for a year without a photo — never `406` ([DiGi.GIS.WebAPI#38](https://github.com/ZiolkowskiJakub/DiGi.GIS.WebAPI/issues/38), [DiGi.GIS.PostgreSQL#90](https://github.com/ZiolkowskiJakub/DiGi.GIS.PostgreSQL/issues/90)) |
-| The API log says a building was drawn but the page shows the empty state | the raw upstream body (§4) | the answer is not in the DiGi wire shape (`_type`, declared names) — [DiGi.GIS.WebAPI#39](https://github.com/ZiolkowskiJakub/DiGi.GIS.WebAPI/issues/39) |
+| `Nothing left to verify` in random mode | the API log, lines `RandomBuilding2DReferenceWithoutUserYearBuilt: … references drawn, … without a user entry` | a genuinely empty pool is one thing; an answer within ~20 ms is an early return, not an empty pool ([DiGi.GIS.PostgreSQL#91](https://github.com/DiGi-Organization/DiGi.GIS.PostgreSQL/issues/91)) |
+| Cards listed but none rendered | `GET gis/ortodatas/imagebyreference?reference=&countyid=&year=` directly | it must answer `200 image/jpeg`, or `404` for a year without a photo — never `406` ([DiGi.GIS.WebAPI#38](https://github.com/DiGi-Organization/DiGi.GIS.WebAPI/issues/38), [DiGi.GIS.PostgreSQL#90](https://github.com/DiGi-Organization/DiGi.GIS.PostgreSQL/issues/90)) |
+| The API log says a building was drawn but the page shows the empty state | the raw upstream body (§4) | the answer is not in the DiGi wire shape (`_type`, declared names) — [DiGi.GIS.WebAPI#39](https://github.com/DiGi-Organization/DiGi.GIS.WebAPI/issues/39) |
 
 The API log is Serilog's daily file on the API machine; every request logs `OrtoDatasController:<Action> started` and the draw logs one line per stage.
 

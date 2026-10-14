@@ -42,4 +42,4 @@ The left panel's **Solar radiation** card calculates the annual solar radiation 
 
 Routes used: `GET /solar/viewbybuildingmodelid?id=<id>&countyid=<countyId>&radius=<m>` (JSON), `POST /solar/jobs`, `GET /solar/jobs/{jobId}`, `GET /solar/jobs/{jobId}/view`, `DELETE /solar/jobs/{jobId}`.
 
-Related: [DiGi.GIS.WebAPI.UI#66](https://github.com/ZiolkowskiJakub/DiGi.GIS.WebAPI.UI/issues/66), [DiGi.GIS.WebAPI.UI#65](https://github.com/ZiolkowskiJakub/DiGi.GIS.WebAPI.UI/issues/65), [DiGi.GIS.WebAPI.UI#68](https://github.com/ZiolkowskiJakub/DiGi.GIS.WebAPI.UI/issues/68).
+Related: [DiGi.GIS.WebAPI.UI#66](https://github.com/DiGi-Organization/DiGi.GIS.WebAPI.UI/issues/66), [DiGi.GIS.WebAPI.UI#65](https://github.com/DiGi-Organization/DiGi.GIS.WebAPI.UI/issues/65), [DiGi.GIS.WebAPI.UI#68](https://github.com/DiGi-Organization/DiGi.GIS.WebAPI.UI/issues/68).
