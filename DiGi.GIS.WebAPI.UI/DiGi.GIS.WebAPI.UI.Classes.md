@@ -1240,7 +1240,7 @@ public System.Nullable<int> CountyId { get; set; }
 
 ## TypologyHistogramParameter\.HistogramBucketing Property
 
-Gets or sets the bucketing rule, sent as its integer value; the relay asks for [DiGi\.PostgreSQL\.Table\.Enums\.HistogramBucketing\.EqualCount](https://learn.microsoft.com/en-us/dotnet/api/digi.postgresql.table.enums.histogrambucketing.equalcount 'DiGi\.PostgreSQL\.Table\.Enums\.HistogramBucketing\.EqualCount') \(issue \#37\), so every bucket holds the same number of buildings and the Load's quantile bounds follow the buildings rather than the value span\. A host without DiGi-Organization/DiGi\.GIS\.WebAPI\#35 ignores the property and answers equal\-width buckets\.
+Gets or sets the bucketing rule, sent as its integer value; the relay asks for [DiGi\.PostgreSQL\.Table\.Enums\.HistogramBucketing\.EqualCount](https://learn.microsoft.com/en-us/dotnet/api/digi.postgresql.table.enums.histogrambucketing.equalcount 'DiGi\.PostgreSQL\.Table\.Enums\.HistogramBucketing\.EqualCount') \(issue \#37\), so every bucket holds the same number of buildings and the Load's quantile bounds follow the buildings rather than the value span\. A host without DiGi\-Organization/DiGi\.GIS\.WebAPI\#35 ignores the property and answers equal\-width buckets\.
 
 ```csharp
 public DiGi.PostgreSQL.Table.Enums.HistogramBucketing HistogramBucketing { get; set; }
