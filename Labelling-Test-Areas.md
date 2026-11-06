@@ -74,9 +74,41 @@ And from the protocol, which the tool cannot check for you:
 
 ---
 
+## 4a. Marking rules for difficult cases
+
+Both interpreters must decide these cases the same way, or the agreement measure (Cohen's κ) drops for reasons that have nothing to do with the imagery. The rules below were chosen against the real footprints of pilot areas P01 and P02 (2026-11-06).
+
+### What the blue outlines are
+
+The blue outlines are **present-day building footprints from BDOT10k**, the national topographic database: the `building_2d` table, read through `gis/building2D/itemsbyboundingbox`. They are the same on every epoch. On a 1958 image they show where buildings stand **today**, not where they stood then. The question on each epoch is therefore: **does the building this outline stands for exist on this image?** It is not whether the outline matches the image.
+
+They are the reference, not the truth: an outline can be shifted, outdated or split into parts. **Never "correct" the database.** Label the outlines as they are, and draw what is missing (section 5). The tool deliberately shows no database attributes (function, storeys, phase): judge only from the image.
+
+### The rules
+
+| # | Case | Rule |
+|---|---|---|
+| 1 | **Every outline** | One outline is one object. Judge **only what lies inside its own outline**, on each epoch separately. Never mark a neighbouring outline to "cover" a building. |
+| 2 | **What counts as a building** | **Present** once a building body stands: walls, or a roof. **Absent** for bare ground, vegetation, a road, a yard, a car park, an excavation, or a foundation slab with nothing standing on it. Scaffolding around rising walls counts as Present. |
+| 3 | **Outline shifted from the building** | Footprints and orthophotos are often a few metres apart, more on old epochs, and tall buildings lean on the image so the roof sits beside the outline. If it is **clearly the same building** and no other outline claims it, mark it **Present** although the outline does not match. If you cannot tell which outline a building belongs to, mark both **Indeterminate**. |
+| 4 | **Outline only partly covered** (the same building) | **Present** if the building covers **more than half** of the outline. **Absent** if the outline is clearly empty. Anything in between that you cannot settle: **Indeterminate**. |
+| 5 | **Touching outlines** (row houses, wings, annexes, garages) | Very common: 170 shared-edge pairs in P02 and 450 in P01. BDOT10k splits one structure into parts. Mark **each part by what is inside its own outline**. When the whole block stands, every part is Present. An annex added later is Absent on the epochs before it was built, while the main part is Present. Zoom in to click the right part. |
+| 6 | **A different, older building on the plot** (rebuilt) | Today's outline stands for **today's** building. On the epochs where a **clearly different** building stood there (other shape, size or orientation), mark today's outline **Absent**, and **draw the old building** as its own polygon, marked Present on those epochs. If you cannot tell whether it is the same building rebuilt in place or a different one, mark the outline **Indeterminate**. |
+| 7 | **Outline crossing the area's edge** | 43 outlines in P02 and 60 in P01 cross the edge; 14 and 32 lie mostly outside. The image shows only the area, so judge by the **visible part**. If too little of it is inside to decide, mark it **Indeterminate**. |
+| 8 | **Poor image** (low resolution, blur, haze, snow, cloud, deep shadow) | **Zoom in first** (up to 8×). If you still cannot see whether the building is there: **Indeterminate**. Never borrow the answer from a neighbouring epoch. Paper 03 dates buildings from exactly these per-epoch answers, so knowledge carried in from a later image would move the date. |
+| 9 | **Small buildings** (sheds, garages) on old or coarse epochs | If the building is below what the image can resolve, mark it **Indeterminate**, not Absent. Absent still needs positive certainty. |
+| 10 | **Courtyards** | The fill also covers a courtyard inside an outline (21 outlines with courtyards in P01). Judge the **building around it**, not the courtyard. |
+| 11 | **When to draw a polygon** | Only for a building that has **no outline at all**: a demolished building, a different older building on a rebuilt plot (rule 6), or anything inside a sampled cell that the database lacks. **Never draw** to fix a shifted outline, to extend an outline, or over a building that already has one. Trace the roof edge on the epoch where it is clearest, one polygon per building. |
+
+### Which outline receives a click
+
+Smaller objects are drawn on top of larger ones. A footprint lying inside a drawn polygon (rule 6: the old, larger building around today's smaller one) is therefore still clickable, and a click inside it marks the footprint, not the polygon around it. BDOT10k footprints themselves never overlap: none did in P01 or P02.
+
+---
+
 ## 5. Draw a building that is not in the database
 
-Demolished buildings, rebuilt ones, and anything else without a footprint are drawn as polygons in the epoch dialog, on the epoch where the building is visible. A polygon then appears on **every** epoch and is labelled there like a footprint.
+Demolished buildings, rebuilt ones, and anything else without a footprint are drawn as polygons in the epoch dialog, on the epoch where the building is visible. A polygon then appears on **every** epoch and is labelled there like a footprint. What to draw and what not to is rule 11 of section 4a.
 
 1. Open the epoch in the dialog and choose **Draw polygon (4)**. A **Finish polygon** button appears beside Fit and OK.
 2. **Zoom in** on the building (mouse wheel) so the corners can be placed accurately.
