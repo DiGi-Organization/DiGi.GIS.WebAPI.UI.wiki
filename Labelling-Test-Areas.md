@@ -76,23 +76,26 @@ And from the protocol, which the tool cannot check for you:
 
 ## 5. Draw a building that is not in the database
 
-Demolished buildings, rebuilt ones, and anything else without a footprint are drawn as polygons. A polygon then appears on **every** epoch and is labelled there like a footprint.
+Demolished buildings, rebuilt ones, and anything else without a footprint are drawn as polygons in the epoch dialog, on the epoch where the building is visible. A polygon then appears on **every** epoch and is labelled there like a footprint.
 
-1. Press **Draw polygon** in the toolbar above the cards.
-2. **Click the corners on a card**, one click per corner, at least three.
-3. **Finish** by clicking the first corner again, or press **Close**. **Esc** cancels the drawing.
-4. The polygon is saved and selected. Open the epochs in the dialog and label it like any building (section 3).
+1. Open the epoch in the dialog and choose **Draw polygon (4)**. A **Finish polygon** button appears beside Fit and OK.
+2. **Zoom in** on the building (mouse wheel) so the corners can be placed accurately.
+3. **Click the corners**, one click per corner, at least three. Clicking on an existing outline places a corner there; it does not mark that building.
+   - **Backspace** undoes the last corner;
+   - **Esc** drops the whole polygon (a second Esc closes the dialog);
+   - dragging still pans the image.
+4. **Finish** by clicking the first corner again, pressing **Finish polygon**, or **Enter**. The polygon is saved and shows on every epoch at once. The Draw tool stays chosen, so the next building can be drawn straight away.
+5. **Label it**: choose a state and click the polygon, on this and on every other epoch (section 3).
 
 In every **sampled cell** (thin orange square), look at the whole cell on every epoch and draw **everything** visible that has no footprint: single buildings, seasonal buildings, anything. The cells exist so that the work also covers ground that looks empty in the database.
 
-> [!NOTE]
-> Drawing happens on the cards, not in the large dialog. Zoom the browser page (Ctrl + wheel) if a card is too small to place the corners accurately.
+Drawing needs a visible image: the Draw tool is disabled on an epoch with no imagery or a temporarily missing one. Closing the dialog with an unfinished polygon drops it.
 
 ---
 
 ## 6. Remove a polygon you drew
 
-1. In the epoch dialog choose **Remove polygon (4)**.
+1. In the epoch dialog choose **Remove polygon (5)**.
 2. **Click the polygon once.** It gets a white dashed outline and the status line asks you to confirm.
 3. **Click the same polygon again** to remove it. It disappears from every epoch together with **your** labels on it. Choosing any other tool cancels a pending removal.
 
@@ -118,12 +121,13 @@ Press **Export CSV** in the toolbar. The file holds **all interpreters' labels**
 | Key | In the epoch dialog |
 |---|---|
 | **1 / 2 / 3** | choose Present / Absent / Indeterminate (press again to clear) |
-| **4** | choose Remove polygon |
+| **4** | choose Draw polygon |
+| **5** | choose Remove polygon |
+| **Enter** | while drawing: save the polygon |
+| **Backspace** | while drawing: undo the last corner |
 | **0** | Fit: show the whole area |
-| **Esc** | close the dialog |
+| **Esc** | while drawing: drop the polygon; otherwise close the dialog |
 | mouse wheel / drag | zoom / pan |
-
-Outside the dialog, **Esc** cancels a polygon being drawn.
 
 ---
 
