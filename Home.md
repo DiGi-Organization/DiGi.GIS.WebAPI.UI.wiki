@@ -18,6 +18,7 @@ Interactive web map user interface designed to display and query spatial vectors
 
 ### 📖 Guides
 *   [Verifying the Orto Data Page](Verifying-the-Orto-Data-Page) — the post-deployment test flow for `/ortodata`: answer a building, read the stored `UserYearBuilt` back, skip, direct mode, and how to call the gated endpoints with your own token.
+*   [Labelling Test Areas (Area Mode)](Labelling-Test-Areas) — the interpreter's step-by-step guide to `/ortodata?mode=area`: open a test area, mark buildings present / absent / indeterminate epoch by epoch in the large dialog, draw and remove polygons, export the labels.
 *   [Building Viewer — Settings and Controls](Building-Viewer-Settings-and-Controls) — the Settings card of the 3D Building Viewer, including the non-selectable surrounding elements and their Transparency slider.
 *   [Typology — Representative Building](Typology-Representative-Building) — how the Typology View picks the medoid building of a typology over the definition's parameters, how to read its typicality figures, and how the synthetic archetype is derived from it.
 
