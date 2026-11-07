@@ -11,10 +11,10 @@ The labels are the reference set of the joint validation pilot for papers 01 and
 
 ## 1. Before you start
 
-1. **Use your own account.** Every label is stored under the signed-in e-mail, and the agreement between interpreters is computed from those e-mails. Never label on someone else's session.
+1. **Use your own account.** Every label is stored under the signed-in e-mail, and the export tells interpreters apart by it. Never label on someone else's session.
 2. **Set the browser zoom to 100 %** (Ctrl+0). The dialog uses the whole window, so a larger window shows more detail.
 3. **Take the area's box from the pilot list**, `data/Pilotaz_T30_obszary.tsv` in the publication project: columns `epsg2180_x1`, `epsg2180_y1`, `epsg2180_x2`, `epsg2180_y2` (EPSG:2180, metres, 1000 m sides).
-4. **Work alone.** On a shared area each interpreter labels independently. The tool colours only your own labels, so you never see the other interpreter's states while you work.
+4. **Work alone.** The pilot currently has one interpreter (protocol v1.2, 2026-11-07); a second one may be added later on a shared subset. If an area has another interpreter, each labels independently: the tool colours only your own labels, so you never see the other interpreter's states while you work.
 
 ---
 
@@ -76,7 +76,7 @@ And from the protocol, which the tool cannot check for you:
 
 ## 4a. Marking rules for difficult cases
 
-Both interpreters must decide these cases the same way, or the agreement measure (Cohen's κ) drops for reasons that have nothing to do with the imagery. The rules below were chosen against the real footprints of pilot areas P01 and P02 (2026-11-06).
+Decide these cases the same way on every area and every epoch, so the reference set is consistent and a later second interpreter would disagree only where the imagery does. The rules below were chosen against the real footprints of pilot areas P01 and P02 (2026-11-06).
 
 ### What the blue outlines are
 
