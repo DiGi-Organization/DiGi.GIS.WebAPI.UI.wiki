@@ -2,7 +2,7 @@
 
 A step-by-step guide to the **area mode** of `gis.digiproject.uk/ortodata`. An interpreter opens a test area of about 1 km², looks at it epoch by epoch on the historical orthophotos, and records for every building whether it is **present**, **absent** or **indeterminate** on that epoch. Buildings missing from the database are drawn as polygons and labelled the same way.
 
-The labels are the reference set of the joint validation pilot for papers 01 and 03 (task T30, [DiGi.GIS.WebAPI.UI#83](https://github.com/DiGi-Organization/DiGi.GIS.WebAPI.UI/issues/83)). The interpretation rules are the pilot protocol's, `data/Pilotaz_T30_protokol_interpretacji.md` in the publication project; section 4 below repeats only what the tool enforces. Feature: [DiGi.GIS.WebAPI.UI#81](https://github.com/DiGi-Organization/DiGi.GIS.WebAPI.UI/issues/81).
+The labels are the reference set of the joint validation pilot for papers 01 and 03 (task T30, [DiGi.GIS.WebAPI.UI#93](https://github.com/DiGi-Organization/DiGi.GIS.WebAPI.UI/issues/93); its preparation was [#83](https://github.com/DiGi-Organization/DiGi.GIS.WebAPI.UI/issues/83)). The interpretation rules are the pilot protocol's, `data/Pilotaz_T30_protokol_interpretacji.md` in the publication project; section 4 below repeats only what the tool enforces. Feature: [DiGi.GIS.WebAPI.UI#81](https://github.com/DiGi-Organization/DiGi.GIS.WebAPI.UI/issues/81).
 
 > [!IMPORTANT]
 > **Sign in again after every deployment.** A restart of `api.digiproject.uk` invalidates every session issued before it, and sessions also expire after one hour. A request refused with status 401 means: sign in again.
