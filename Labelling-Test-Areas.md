@@ -14,7 +14,8 @@ The labels are the reference set of the joint validation pilot for papers 01 and
 1. **Use your own account.** Every label is stored under the signed-in e-mail, and the export tells interpreters apart by it. Never label on someone else's session.
 2. **Set the browser zoom to 100 %** (Ctrl+0). The dialog uses the whole window, so a larger window shows more detail.
 3. **Take the area's box from the pilot list**, `data/Pilotaz_T30_obszary.tsv` in the publication project: columns `epsg2180_x1`, `epsg2180_y1`, `epsg2180_x2`, `epsg2180_y2` (EPSG:2180, metres, 1000 m sides).
-4. **Work alone.** The pilot currently has one interpreter (protocol v1.2, 2026-11-07); a second one may be added later on a shared subset. If an area has another interpreter, each labels independently: the tool colours only your own labels, so you never see the other interpreter's states while you work.
+4. **Know which stage you are on** (protocol v1.3, 2026-11-18). Stage 1 is the current epoch only; stage 2 is every epoch, inside the sampled cells only. Section 3a says what each stage covers.
+5. **Work alone.** The pilot currently has one interpreter (protocol v1.2, 2026-11-07); a second one may be added later on a shared subset. If an area has another interpreter, each labels independently: the tool colours only your own labels, so you never see the other interpreter's states while you work.
 
 ---
 
@@ -55,7 +56,23 @@ What a card shows:
    - **Fit** or **0** shows the whole area again.
 6. **Read the status line** under the image after each click: `Footprint … : Present saved.` If a save is refused, the line turns **red** and names the building; click it again to retry. The red message stays until that retry succeeds.
 7. **Close with OK**, **Esc**, or a click outside the dialog. Everything is already saved. The card behind it shows your new colours.
-8. **Repeat for every epoch.** A building is labelled on each epoch separately; a state never carries over to another year. The chosen state, however, stays selected when you open the next epoch.
+8. **Repeat for every epoch of the stage** (section 3a). A building is labelled on each epoch separately; a state never carries over to another year. The chosen state, however, stays selected when you open the next epoch.
+
+---
+
+## 3a. Labelling scope: two stages
+
+Labelling every footprint on every epoch would take about 83,000 labels across the 18 pilot areas, which is too many for one interpreter. Since protocol v1.3 (2026-11-18), each area is labelled in two stages. The rules of sections 4 and 4a apply unchanged in both, but **only inside the stage's scope**.
+
+| Stage | Epochs | What you label and draw | Used for |
+|---|---|---|---|
+| **1** | the **current epoch** only (the last card) | **every** footprint of the area, and drawing inside the sampled cells (section 5) | paper 01 (omissions, commissions), indeterminate rate on the current epoch, sample size |
+| **2** | **every** epoch | footprints that **cross a sampled cell** (even partly), **every** drawn polygon, and drawing inside the sampled cells on every epoch | paper 03 (dating), indeterminate rate per epoch |
+
+- **Order.** Finish stage 1 of an area before its stage 2. You need not finish stage 1 on all 18 areas first.
+- **Outside the sampled cells, stage 2 labels and draws nothing.** Rules 6 and 11 (drawing an old or demolished building) apply in stage 2 only inside the cells. A polygon that runs over the cell's edge is drawn whole.
+- **A footprint on a cell's edge.** If you cannot tell whether it crosses the cell, label it. Extra labels do no harm: the analysis works out the stage-2 footprints from the cell and footprint geometry, not from your choice.
+- **Coverage.** The export holds only labelled pairs, and an unlabelled pair counts as unfinished work, not as a state. Results are reported only when a stage's scope is fully covered.
 
 ---
 
@@ -108,7 +125,7 @@ Smaller objects are drawn on top of larger ones. A footprint lying inside a draw
 
 ## 5. Draw a building that is not in the database
 
-Demolished buildings, rebuilt ones, and anything else without a footprint are drawn as polygons in the epoch dialog, on the epoch where the building is visible. A polygon then appears on **every** epoch and is labelled there like a footprint. What to draw and what not to is rule 11 of section 4a.
+Demolished buildings, rebuilt ones, and anything else without a footprint are drawn as polygons in the epoch dialog, on the epoch where the building is visible. A polygon then appears on **every** epoch; in stage 2 it is labelled on each of them like a footprint (section 3a). What to draw and what not to is rule 11 of section 4a.
 
 1. Open the epoch in the dialog and choose **Draw polygon (4)**. A **Finish polygon** button appears beside Fit and OK.
 2. **Zoom in** on the building (mouse wheel) so the corners can be placed accurately.
@@ -117,9 +134,9 @@ Demolished buildings, rebuilt ones, and anything else without a footprint are dr
    - **Esc** drops the whole polygon (a second Esc closes the dialog);
    - dragging still pans the image.
 4. **Finish** by clicking the first corner again, pressing **Finish polygon**, or **Enter**. The polygon is saved and shows on every epoch at once. The Draw tool stays chosen, so the next building can be drawn straight away.
-5. **Label it**: choose a state and click the polygon, on this and on every other epoch (section 3).
+5. **Label it**: choose a state and click the polygon, on this and on every other epoch of the stage (sections 3 and 3a).
 
-In every **sampled cell** (thin orange square), look at the whole cell on every epoch and draw **everything** visible that has no footprint: single buildings, seasonal buildings, anything. The cells exist so that the work also covers ground that looks empty in the database.
+In every **sampled cell** (thin orange square), look at the whole cell on every epoch of the stage (stage 1: the current epoch; stage 2: all) and draw **everything** visible that has no footprint: single buildings, seasonal buildings, anything. The cells exist so that the work also covers ground that looks empty in the database.
 
 Drawing needs a visible image: the Draw tool is disabled on an epoch with no imagery or a temporarily missing one. Closing the dialog with an unfinished polygon drops it.
 
